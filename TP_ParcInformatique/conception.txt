@@ -1,0 +1,20 @@
+                  Equipement (abstraite)
+          id, numeroSerie, marque, modele, annee,
+                   prixAchat, etat
+        afficherInfos(), changerEtat(), getters
+   calculerCoutMaintenance() = 0, getCategorie() = 0
+                         ^
+               heritage public
+           +-------------+-------------+
+           |             |             |
+      PosteTravail    Serveur    EquipementReseau
+      os, ramGo,      nbCoeurs,  nbPorts, debitGbps,
+      utilisateur     stockageTo, adresseIP
+                      estVirtualise
+
+ParcInformatique  1 ◆------ 0..* Equipement
+  vector<unique_ptr<Equipement>> : possession exclusive
+  ajouter, rechercher, supprimer, afficher, calculer les totaux
+
+Le losange indique la composition. Les trois classes derivees implementent
+les methodes virtuelles pures et redefinissent afficherInfos().
